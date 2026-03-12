@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CoachPro Product — Explore scheduling, payments, AI-powered coaching tools, player development, and more for your tennis academy.">
+  <meta property="og:title" content="CoachPro Product — Smart Tools for Tennis Academies">
+  <meta property="og:description" content="Scheduling, payments, AI coaching tools, player development — everything your tennis academy needs.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://coachpro.store/product">
+  <meta property="og:image" content="https://coachpro.store/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>CoachPro — Product</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading">
+
+  <!-- Page load overlay -->
+  <div class="page-loader" id="pageLoader"></div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Custom cursor -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="nav-bar" id="navBar">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">COACHPRO</a>
+      <div class="nav-links">
+        <a href="product.html" class="nav-link" style="color: var(--text-light);">PRODUCT</a>
+        <a href="https://admin.mfta.coachpro.store" class="nav-btn-secondary" target="_blank" rel="noopener">SIGN IN</a>
+        <a href="contact.html" class="nav-cta">[ GET IN TOUCH ]</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="product.html" class="nav-link">PRODUCT</a>
+    <a href="https://admin.mfta.coachpro.store" class="nav-link" target="_blank" rel="noopener">SIGN IN</a>
+    <a href="contact.html" class="nav-cta" onclick="closeMobileMenu()">[ GET IN TOUCH ]</a>
+  </div>
+
+  <!-- ============================================================
+       PRODUCT HERO
+       ============================================================ -->
+  <section class="section-dark" style="padding: 10rem 0 1.5rem;">
+    <div class="container text-center">
+      <h1 class="section-headline" id="productHeroHeadline" style="font-size: clamp(2.5rem, 6vw, 4.5rem); text-transform: uppercase; letter-spacing: 0.05em; max-width: 800px; margin: 0 auto 1.5rem;">
+        THE PRODUCT
+      </h1>
+      <p class="section-subheadline dark mx-auto" style="max-width: 540px;">Five integrated systems that turn your academy from chaos into clarity.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 1: SCHEDULING
+       ============================================================ -->
+  <section class="section-dark product-section" id="scheduling">
+    <div class="container">
+      <div class="product-split">
+        <div class="product-text">
+          <h2 class="section-headline" id="schedulingHeadline">SMART SCHEDULING</h2>
+          <p class="section-subheadline dark">Your chaotic schedule becomes organized. Multi-court calendars that build themselves.</p>
+          <ul class="product-feature-list">
+            <li>Season & session management</li>
+            <li>Recurring time slots</li>
+            <li>Multi-court calendar views</li>
+            <li>Coach assignment & availability</li>
+            <li>Automatic conflict detection</li>
+            <li>Camps, clinics, and drop-ins</li>
+          </ul>
+        </div>
+        <div class="product-visual">
+          <div class="schedule-grid" id="scheduleGrid">
+            <div class="schedule-header">
+              <div>Time</div>
+              <div>Mon</div>
+              <div>Tue</div>
+              <div>Wed</div>
+              <div>Thu</div>
+              <div>Fri</div>
+            </div>
+            <div class="schedule-body" id="scheduleBody">
+              <!-- Row 1: 8:00 AM -->
+              <div class="schedule-row">
+                <div class="schedule-time">8:00 AM</div>
+                <div class="schedule-slot purple">
+                  Jr Dev
+                  <div class="slot-tooltip">
+                    <div>Junior Development</div>
+                    <div class="slot-tooltip-coach">Coach: Sarah M.</div>
+                    <div class="slot-tooltip-capacity">6/8 <span class="capacity-bar"><span class="capacity-fill" style="width:75%"></span></span></div>
+                  </div>
+                </div>
+                <div></div>
+                <div class="schedule-slot purple">
+                  Jr Dev
+                  <div class="slot-tooltip">
+                    <div>Junior Development</div>
+                    <div class="slot-tooltip-coach">Coach: Sarah M.</div>
+                    <div class="slot-tooltip-capacity">5/8 <span class="capacity-bar"><span class="capacity-fill" style="width:62%"></span></span></div>
+                  </div>
+                </div>
+                <div></div>
+                <div class="schedule-slot purple">
+                  Jr Dev
+                  <div class="slot-tooltip">
+                    <div>Junior Development</div>
+                    <div class="slot-tooltip-coach">Coach: Sarah M.</div>
+                    <div class="slot-tooltip-capacity">7/8 <span class="capacity-bar"><span class="capacity-fill" style="width:87%"></span></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 2: 9:30 AM -->
+              <div class="schedule-row">
+                <div class="schedule-time">9:30 AM</div>
+                <div class="schedule-slot magenta">
+                  Adult
+                  <div class="slot-tooltip">
+                    <div>Adult Clinic</div>
+                    <div class="slot-tooltip-coach">Coach: Mitchell F.</div>
+                    <div class="slot-tooltip-capacity">10/12 <span class="capacity-bar"><span class="capacity-fill" style="width:83%"></span></span></div>
+                  </div>
+                </div>
+                <div class="schedule-slot magenta">
+                  Adult
+                  <div class="slot-tooltip">
+                    <div>Adult Clinic</div>
+                    <div class="slot-tooltip-coach">Coach: Mitchell F.</div>
+                    <div class="slot-tooltip-capacity">8/12 <span class="capacity-bar"><span class="capacity-fill" style="width:67%"></span></span></div>
+                  </div>
+                </div>
+                <div></div>
+                <div class="schedule-slot magenta">
+                  Adult
+                  <div class="slot-tooltip">
+                    <div>Adult Clinic</div>
+                    <div class="slot-tooltip-coach">Coach: Mitchell F.</div>
+                    <div class="slot-tooltip-capacity">11/12 <span class="capacity-bar"><span class="capacity-fill" style="width:92%"></span></span></div>
+                  </div>
+                </div>
+                <div></div>
+              </div>
+
+              <!-- Row 3: 11:00 AM -->
+              <div class="schedule-row">
+                <div class="schedule-time">11:00 AM</div>
+                <div></div>
+                <div class="schedule-slot teal">
+                  Drop-in
+                  <div class="slot-tooltip">
+                    <div>Open Drop-In</div>
+                    <div class="slot-tooltip-coach">Any Coach</div>
+                    <div class="slot-tooltip-capacity">3/6 <span class="capacity-bar"><span class="capacity-fill" style="width:50%"></span></span></div>
+                  </div>
+                </div>
+                <div class="schedule-slot teal">
+                  Drop-in
+                  <div class="slot-tooltip">
+                    <div>Open Drop-In</div>
+                    <div class="slot-tooltip-coach">Any Coach</div>
+                    <div class="slot-tooltip-capacity">4/6 <span class="capacity-bar"><span class="capacity-fill" style="width:67%"></span></span></div>
+                  </div>
+                </div>
+                <div></div>
+                <div class="schedule-slot teal">
+                  Drop-in
+                  <div class="slot-tooltip">
+                    <div>Open Drop-In</div>
+                    <div class="slot-tooltip-coach">Any Coach</div>
+                    <div class="slot-tooltip-capacity">5/6 <span class="capacity-bar"><span class="capacity-fill" style="width:83%"></span></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 4: 2:00 PM -->
+              <div class="schedule-row">
+                <div class="schedule-time">2:00 PM</div>
+                <div class="schedule-slot coral">
+                  Private
+                  <div class="slot-tooltip">
+                    <div>Private Lesson</div>
+                    <div class="slot-tooltip-coach">Coach: Mitchell F.</div>
+                    <div class="slot-tooltip-capacity">1/1 <span class="capacity-bar"><span class="capacity-fill" style="width:100%"></span></span></div>
+                  </div>
+                </div>
+                <div></div>
+                <div class="schedule-slot coral">
+                  Private
+                  <div class="slot-tooltip">
+                    <div>Private Lesson</div>
+                    <div class="slot-tooltip-coach">Coach: Alex K.</div>
+                    <div class="slot-tooltip-capacity">1/1 <span class="capacity-bar"><span class="capacity-fill" style="width:100%"></span></span></div>
+                  </div>
+                </div>
+                <div class="schedule-slot purple">
+                  Comp
+                  <div class="slot-tooltip">
+                    <div>Competitive Group</div>
+                    <div class="slot-tooltip-coach">Coach: Sarah M.</div>
+                    <div class="slot-tooltip-capacity">4/6 <span class="capacity-bar"><span class="capacity-fill" style="width:67%"></span></span></div>
+                  </div>
+                </div>
+                <div class="schedule-slot coral">
+                  Private
+                  <div class="slot-tooltip">
+                    <div>Private Lesson</div>
+                    <div class="slot-tooltip-coach">Coach: Mitchell F.</div>
+                    <div class="slot-tooltip-capacity">1/1 <span class="capacity-bar"><span class="capacity-fill" style="width:100%"></span></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 5: 4:00 PM -->
+              <div class="schedule-row">
+                <div class="schedule-time">4:00 PM</div>
+                <div class="schedule-slot purple">
+                  Jr Adv
+                  <div class="slot-tooltip">
+                    <div>Junior Advanced</div>
+                    <div class="slot-tooltip-coach">Coach: Sarah M.</div>
+                    <div class="slot-tooltip-capacity">6/8 <span class="capacity-bar"><span class="capacity-fill" style="width:75%"></span></span></div>
+                  </div>
+                </div>
+                <div class="schedule-slot purple">
+                  Jr Adv
+                  <div class="slot-tooltip">
+                    <div>Junior Advanced</div>
+                    <div class="slot-tooltip-coach">Coach: Alex K.</div>
+                    <div class="slot-tooltip-capacity">7/8 <span class="capacity-bar"><span class="capacity-fill" style="width:87%"></span></span></div>
+                  </div>
+                </div>
+                <div class="schedule-slot purple">
+                  Jr Adv
+                  <div class="slot-tooltip">
+                    <div>Junior Advanced</div>
+                    <div class="slot-tooltip-coach">Coach: Sarah M.</div>
+                    <div class="slot-tooltip-capacity">8/8 <span class="capacity-bar"><span class="capacity-fill" style="width:100%"></span></span></div>
+                  </div>
+                </div>
+                <div class="schedule-slot magenta">
+                  Clinic
+                  <div class="slot-tooltip">
+                    <div>Evening Clinic</div>
+                    <div class="slot-tooltip-coach">Coach: Mitchell F.</div>
+                    <div class="slot-tooltip-capacity">9/12 <span class="capacity-bar"><span class="capacity-fill" style="width:75%"></span></span></div>
+                  </div>
+                </div>
+                <div class="schedule-slot purple">
+                  Jr Adv
+                  <div class="slot-tooltip">
+                    <div>Junior Advanced</div>
+                    <div class="slot-tooltip-coach">Coach: Alex K.</div>
+                    <div class="slot-tooltip-capacity">5/8 <span class="capacity-bar"><span class="capacity-fill" style="width:62%"></span></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: PAYMENTS & ENROLLMENT
+       ============================================================ -->
+  <section class="section-light product-section" id="payments">
+    <div class="dot-grid"></div>
+    <div class="dot-glow" id="paymentsDotGlow"></div>
+    <div class="container">
+      <div class="product-split reverse">
+        <div class="product-text">
+          <h2 class="section-headline" id="paymentsHeadline" style="color: var(--text-dark);">PAYMENTS & ENROLLMENT</h2>
+          <p class="section-subheadline light">From browsing to enrolled in two minutes. Flexible packages that fit any academy.</p>
+          <ul class="product-feature-list">
+            <li>Flexible package builder</li>
+            <li>Day-per-week pricing tiers</li>
+            <li>Drop-in & session packs</li>
+            <li>Parent self-service enrollment</li>
+            <li>Automated billing cycles</li>
+            <li>Revenue tracking & reports</li>
+          </ul>
+        </div>
+        <div class="product-visual">
+          <div class="package-builder" id="packageBuilder">
+            <div class="package-card-front">
+              <div class="package-name" id="packageName"></div>
+              <div class="package-type-badge">Weekly Schedule</div>
+              <div class="package-tiers" id="packageTiers">
+                <div class="package-tier" data-days="2" data-price="$190/mo">
+                  <span class="tier-days">2 days/week</span>
+                  <span class="tier-price">$190/mo</span>
+                </div>
+                <div class="package-tier" data-days="3" data-price="$260/mo">
+                  <span class="tier-days">3 days/week</span>
+                  <span class="tier-price">$260/mo</span>
+                </div>
+                <div class="package-tier active" data-days="5" data-price="$390/mo">
+                  <span class="tier-days">5 days/week</span>
+                  <span class="tier-price">$390/mo</span>
+                </div>
+              </div>
+              <div class="package-total">
+                <span class="package-total-label">Selected plan</span>
+                <span class="package-total-value" id="packageTotal">$390/mo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: WEB APP + MOBILE APP
+       ============================================================ -->
+  <section class="section-dark product-section" id="platforms">
+    <div class="container">
+      <div class="product-split">
+        <div class="product-text">
+          <h2 class="section-headline" id="platformsHeadline">WEB APP + MOBILE APP</h2>
+          <p class="section-subheadline dark">One platform, two experiences. Admin control meets parent convenience.</p>
+          <ul class="product-feature-list">
+            <li>Full admin panel (desktop)</li>
+            <li>Parent app (mobile-first)</li>
+            <li>Real-time schedule sync</li>
+            <li>Role-based access</li>
+            <li>Push notifications</li>
+            <li>Works on any device</li>
+          </ul>
+        </div>
+        <div class="product-visual">
+          <div class="split-devices" id="splitDevices">
+            <!-- Desktop -->
+            <div class="device-desktop" id="deviceDesktop">
+              <div class="device-bar">
+                <div class="device-bar-dot red"></div>
+                <div class="device-bar-dot yellow"></div>
+                <div class="device-bar-dot green"></div>
+              </div>
+              <div class="device-content">
+                <h4>Monday Schedule <span class="blink-cursor"></span></h4>
+                <div class="mini-card">
+                  <div class="mini-card-title">8:00 AM — Junior Development</div>
+                  <span class="mini-badge purple">6/8 players</span> Coach: Sarah M.
+                </div>
+                <div class="mini-card">
+                  <div class="mini-card-title">9:30 AM — Adult Clinic</div>
+                  <span class="mini-badge teal">10/12 players</span> Coach: Mitchell F.
+                </div>
+                <div class="mini-card">
+                  <div class="mini-card-title">2:00 PM — Private Lesson</div>
+                  <span class="mini-badge coral">1/1 booked</span> Coach: Mitchell F.
+                </div>
+                <div class="mini-card">
+                  <div class="mini-card-title">4:00 PM — Junior Advanced</div>
+                  <span class="mini-badge purple">6/8 players</span> Coach: Sarah M.
+                </div>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="device-phone" id="devicePhone">
+              <div class="device-notch"></div>
+              <div class="device-content" style="padding-top: 0.5rem;">
+                <h4 style="font-size: 0.65rem;">Emma's Sessions <span style="position:relative; display:inline-block;"><span class="notif-badge"></span></span></h4>
+                <div class="mini-card">
+                  <div class="mini-card-title" style="font-size:0.55rem;">Mon 8:00 AM</div>
+                  <span style="font-size:0.5rem; color: var(--text-light-secondary);">Junior Dev</span>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-card-title" style="font-size:0.55rem;">Wed 8:00 AM</div>
+                  <span style="font-size:0.5rem; color: var(--text-light-secondary);">Junior Dev</span>
+                </div>
+                <div class="mini-card">
+                  <div class="mini-card-title" style="font-size:0.55rem;">Fri 8:00 AM</div>
+                  <span style="font-size:0.5rem; color: var(--text-light-secondary);">Junior Dev</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SVG connection lines -->
+            <svg class="connection-lines" id="connectionLines" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <line x1="55" y1="25" x2="70" y2="30" stroke-dasharray="4 3" />
+              <line x1="55" y1="50" x2="70" y2="55" stroke-dasharray="4 3" />
+              <line x1="55" y1="70" x2="70" y2="75" stroke-dasharray="4 3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 4: AI COACH TOOLS
+       ============================================================ -->
+  <section class="section-light product-section section-padding-lg" id="ai-tools">
+    <div class="dot-grid"></div>
+    <div class="dot-glow" id="aiDotGlow"></div>
+    <div class="container">
+      <div class="product-split reverse">
+        <div class="product-text">
+          <h2 class="section-headline" id="aiHeadline" style="color: var(--text-dark);">AI COACH TOOLS</h2>
+          <p class="section-subheadline light">Talk to your academy. Natural language commands, voice notes, and auto-generated insights.</p>
+          <ul class="product-feature-list">
+            <li>Natural language commands (MCP)</li>
+            <li>Voice note recording & transcription</li>
+            <li>Auto-generated player insights</li>
+            <li>Skill tracking & tagging</li>
+            <li>Development recommendations</li>
+            <li>Works in Claude, Slack, or web</li>
+          </ul>
+        </div>
+        <div class="product-visual">
+          <div class="ai-showcase" id="aiShowcase">
+            <!-- Mode 1: Chat -->
+            <div class="ai-mode active" id="aiModeChat">
+              <div class="chat-window">
+                <div class="chat-header">
+                  <div class="ai-dot"></div>
+                  CoachPro AI
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                  <!-- Messages injected by JS -->
+                </div>
+                <div class="chat-input-bar">
+                  <input type="text" placeholder="Ask anything about your academy..." readonly>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 2: Voice -->
+            <div class="ai-mode" id="aiModeVoice">
+              <div class="voice-ui">
+                <div class="mic-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                  </svg>
+                </div>
+                <div class="waveform" id="voiceWaveform">
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                </div>
+                <div class="voice-transcript" id="voiceTranscript"></div>
+                <div class="skill-tags" id="skillTags">
+                  <span class="skill-tag big-up">Backhand &uarr;</span>
+                  <span class="skill-tag big-up">Footwork &uarr;&uarr;</span>
+                  <span class="skill-tag neutral">Net Game &rarr;</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode 3: Player Insights -->
+            <div class="ai-mode" id="aiModeInsights">
+              <div class="player-card">
+                <div class="player-header">
+                  <div class="player-avatar">ET</div>
+                  <div>
+                    <div class="player-name">Emma Thompson</div>
+                    <div class="player-meta">Age 14 &middot; Junior Advanced &middot; Since 2024</div>
+                  </div>
+                </div>
+                <div class="skill-bars" id="skillBars">
+                  <div class="skill-bar-item">
+                    <span class="skill-bar-label">Forehand</span>
+                    <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85%"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <span class="skill-bar-label">Backhand</span>
+                    <div class="skill-bar-track"><div class="skill-bar-fill" data-width="72%"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <span class="skill-bar-label">Serve</span>
+                    <div class="skill-bar-track"><div class="skill-bar-fill" data-width="68%"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <span class="skill-bar-label">Footwork</span>
+                    <div class="skill-bar-track"><div class="skill-bar-fill" data-width="90%"></div></div>
+                  </div>
+                  <div class="skill-bar-item">
+                    <span class="skill-bar-label">Net Game</span>
+                    <div class="skill-bar-track"><div class="skill-bar-fill" data-width="55%"></div></div>
+                  </div>
+                </div>
+                <div class="trend-chart">
+                  <svg viewBox="0 0 300 80" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.3"/>
+                        <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path class="trend-area" d="M0,60 L50,50 L100,55 L150,40 L200,30 L250,25 L300,15 L300,80 L0,80 Z" id="trendArea"/>
+                    <path class="trend-line" d="M0,60 L50,50 L100,55 L150,40 L200,30 L250,25 L300,15" id="trendLine"/>
+                  </svg>
+                </div>
+                <div class="ai-summary" id="aiSummary">
+                  Emma has shown consistent improvement in footwork and forehand power over the past 8 weeks. Backhand slice needs more dedicated drill time. Recommend moving to competitive group next season.
+                </div>
+                <div class="ai-confidence">
+                  <span>AI Confidence</span>
+                  <div class="confidence-bar"><div class="confidence-fill" id="confidenceFill" data-width="87%"></div></div>
+                  <span>87%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 5: PLAYER DEVELOPMENT
+       ============================================================ -->
+  <section class="section-dark product-section section-padding-lg" id="development">
+    <div class="container">
+      <div class="product-split">
+        <div class="product-text">
+          <h2 class="section-headline" id="devHeadline">PLAYER DEVELOPMENT</h2>
+          <p class="section-subheadline dark">Every session tells a story. Build a complete development picture for every player.</p>
+          <ul class="product-feature-list">
+            <li>Automatic development timeline</li>
+            <li>Voice note to journal pipeline</li>
+            <li>Skill progression tracking</li>
+            <li>AI milestone detection</li>
+            <li>Parent-visible progress reports</li>
+            <li>Season-over-season comparison</li>
+          </ul>
+        </div>
+        <div class="product-visual">
+          <div class="timeline" id="timeline">
+            <div class="timeline-line" id="timelineLine"></div>
+
+            <!-- Entry 1: Session note -->
+            <div class="timeline-entry">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card purple-accent">
+                <div class="timeline-card-type purple">Session Note</div>
+                <p>Worked on topspin forehand consistency. Hit 40 balls cross-court, 35 in play. Excellent footwork today.</p>
+                <div class="timeline-tags">
+                  <span class="timeline-tag">Forehand</span>
+                  <span class="timeline-tag">Topspin</span>
+                  <span class="timeline-tag">Consistency</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Entry 2: Voice note -->
+            <div class="timeline-entry">
+              <div class="timeline-dot" style="border-color: var(--magenta);"></div>
+              <div class="timeline-card magenta-accent">
+                <div class="timeline-card-type magenta">Voice Note</div>
+                <p>"Emma's backhand is getting much more consistent. She needs to work on the slice approach shot..."</p>
+                <div class="mini-waveform">
+                  <span style="height:6px"></span>
+                  <span style="height:12px"></span>
+                  <span style="height:8px"></span>
+                  <span style="height:16px"></span>
+                  <span style="height:10px"></span>
+                  <span style="height:14px"></span>
+                  <span style="height:6px"></span>
+                  <span style="height:18px"></span>
+                  <span style="height:8px"></span>
+                  <span style="height:12px"></span>
+                  <span style="height:4px"></span>
+                  <span style="height:10px"></span>
+                </div>
+                <div class="timeline-tags">
+                  <span class="timeline-tag">Backhand</span>
+                  <span class="timeline-tag">Slice</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Entry 3: AI Milestone -->
+            <div class="timeline-entry">
+              <div class="timeline-dot" style="border-color: var(--teal);"></div>
+              <div class="timeline-card teal-accent" style="box-shadow: 0 0 20px var(--teal-glow);">
+                <div class="timeline-card-type teal">AI Milestone</div>
+                <p>Forehand consistency reached 85% — up from 68% at season start. Fastest improvement in current group.</p>
+                <div class="timeline-tags">
+                  <span class="timeline-tag" style="background: rgba(13,148,136,0.12); color: var(--teal);">Milestone</span>
+                  <span class="timeline-tag" style="background: rgba(13,148,136,0.12); color: var(--teal);">+17%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Entry 4: Session note -->
+            <div class="timeline-entry">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card purple-accent">
+                <div class="timeline-card-type purple">Session Note</div>
+                <p>Match play practice. Served 12 aces in 3 sets. First-serve percentage improving steadily.</p>
+                <div class="timeline-tags">
+                  <span class="timeline-tag">Serve</span>
+                  <span class="timeline-tag">Match Play</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Season Summary -->
+            <div class="timeline-summary" id="timelineSummary">
+              <h4>AI Season Summary</h4>
+              <div class="progress-row">
+                <span>Forehand</span>
+                <div class="progress-track"><div class="progress-fill" data-width="85%"></div></div>
+                <span>85%</span>
+              </div>
+              <div class="progress-row">
+                <span>Backhand</span>
+                <div class="progress-track"><div class="progress-fill" data-width="72%"></div></div>
+                <span>72%</span>
+              </div>
+              <div class="progress-row">
+                <span>Serve</span>
+                <div class="progress-track"><div class="progress-fill" data-width="68%"></div></div>
+                <span>68%</span>
+              </div>
+              <div class="progress-row">
+                <span>Footwork</span>
+                <div class="progress-track"><div class="progress-fill" data-width="90%"></div></div>
+                <span>90%</span>
+              </div>
+              <div class="timeline-rec" id="timelineRec">
+                Recommended: Move to Competitive group
+              </div>
+            </div>
+
+            <div class="timeline-continue">
+              <div class="dots">
+                <span></span><span></span><span></span>
+              </div>
+              Season continues...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA SECTION
+       ============================================================ -->
+  <section class="cta-section" id="productCTA">
+    <div class="container">
+      <h2 class="cta-headline">Ready to transform your academy?</h2>
+      <p class="cta-subtext">Join 500+ academies already using CoachPro</p>
+      <div class="cta-buttons">
+        <a href="contact.html" class="btn btn-white">Start Free Trial</a>
+        <a href="contact.html" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo">COACHPRO</a>
+          <p>The all-in-one management platform built for tennis academies. From scheduling to AI insights.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#scheduling">Scheduling</a>
+          <a href="#payments">Payments</a>
+          <a href="#ai-tools">AI Tools</a>
+          <a href="#development">Development</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="sms-terms.html">SMS Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoachPro. All rights reserved.</span>
+        <span>Operated by KAPIL LLC</span>
+        <a href="mailto:kapil@coachpro.store">kapil@coachpro.store</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookie Banner -->
+  <div class="cookie-banner hidden" id="cookieBanner">
+    <p>We use cookies to improve your experience. <a href="privacy.html">Learn More</a></p>
+    <button class="cookie-accept" id="cookieAccept">Accept</button>
+  </div>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
+  <script src="product.js" defer></script>
+</body>
+</html>

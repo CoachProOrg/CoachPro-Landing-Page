@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with CoachPro — share details about your tennis academy and we'll help you get started.">
+  <meta property="og:title" content="CoachPro — Get in Touch">
+  <meta property="og:description" content="Get in touch with CoachPro — share details about your tennis academy and we'll help you get started.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://coachpro.store/contact">
+  <meta property="og:image" content="https://coachpro.store/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>CoachPro — Get in Touch</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="loading">
+
+  <!-- Page load overlay -->
+  <div class="page-loader" id="pageLoader"></div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Custom cursor -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="nav-bar" id="navBar">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">COACHPRO</a>
+      <div class="nav-links">
+        <a href="product.html" class="nav-link">PRODUCT</a>
+        <a href="https://admin.mfta.coachpro.store" class="nav-btn-secondary" target="_blank" rel="noopener">SIGN IN</a>
+        <a href="contact.html" class="nav-cta" style="color: var(--text-light);">[ GET IN TOUCH ]</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="product.html" class="nav-link">PRODUCT</a>
+    <a href="https://admin.mfta.coachpro.store" class="nav-link" target="_blank" rel="noopener">SIGN IN</a>
+    <a href="contact.html" class="nav-cta" onclick="closeMobileMenu()">[ GET IN TOUCH ]</a>
+  </div>
+
+  <!-- ============================================================
+       CONTACT / GET IN TOUCH SECTION
+       ============================================================ -->
+  <section class="section-dark contact-section" id="get-in-touch" style="padding-top: 10rem;">
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-headline" id="contactHeadline">Let's connect</h2>
+        <p class="section-subheadline dark mx-auto">Share a few details about your academy and we'll reach out to explore how CoachPro can help.</p>
+      </div>
+
+      <form class="contact-form-card" id="contactForm" action="https://formspree.io/f/xpwzgqrb" method="POST">
+        <div class="form-group">
+          <label class="form-label">1. How many players do you currently coach? <span class="form-required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="players" value="1-20" required><span>1-20</span></label>
+            <label class="radio-option"><input type="radio" name="players" value="20-50"><span>20-50</span></label>
+            <label class="radio-option"><input type="radio" name="players" value="50-100"><span>50-100</span></label>
+            <label class="radio-option"><input type="radio" name="players" value="100+"><span>100+</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">2. How much time per week do you spend on admin tasks? <span class="form-required">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option"><input type="radio" name="admin-time" value="0-5" required><span>0-5 hrs</span></label>
+            <label class="radio-option"><input type="radio" name="admin-time" value="6-10"><span>6-10 hrs</span></label>
+            <label class="radio-option"><input type="radio" name="admin-time" value="10+"><span>10+ hrs</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">3. How do you currently track attendance? <span class="form-required">*</span></label>
+          <textarea name="attendance" class="form-textarea" placeholder="Tell us about your current method..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">4. Your email <span class="form-required">*</span></label>
+          <input type="email" name="email" class="form-input" placeholder="you@academy.com" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn" disabled>Submit</button>
+
+        <div class="form-trust">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Your data is secure. Read our <a href="privacy.html">Privacy Policy</a>.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo">COACHPRO</a>
+          <p>The all-in-one management platform built for tennis academies. From scheduling to AI insights.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="product.html">Features</a>
+          <a href="product.html#scheduling">Scheduling</a>
+          <a href="product.html#payments">Payments</a>
+          <a href="product.html#ai-tools">AI Tools</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="sms-terms.html">SMS Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoachPro. All rights reserved.</span>
+        <span>Operated by KAPIL LLC</span>
+        <a href="mailto:kapil@coachpro.store">kapil@coachpro.store</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       COOKIE BANNER
+       ============================================================ -->
+  <div class="cookie-banner hidden" id="cookieBanner">
+    <p>We use cookies to improve your experience. <a href="privacy.html">Learn More</a></p>
+    <button class="cookie-accept" id="cookieAccept">Accept</button>
+  </div>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

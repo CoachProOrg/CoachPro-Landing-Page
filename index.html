@@ -1,298 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoachPro - Elevate Your Coaching</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CoachPro — the all-in-one management platform for tennis academies. Scheduling, payments, attendance, and AI-powered player development.">
+  <meta property="og:title" content="CoachPro — Elevate Your Tennis Academy">
+  <meta property="og:description" content="The all-in-one management platform for tennis academies. Scheduling, payments, attendance, and AI-powered player development.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://coachpro.store">
+  <meta property="og:image" content="https://coachpro.store/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>CoachPro — Elevate Your Tennis Academy</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "CoachPro",
+    "url": "https://coachpro.store",
+    "description": "All-in-one management platform for tennis academies.",
+    "email": "kapil@coachpro.store",
+    "foundingDate": "2025"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CoachPro",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Scheduling, payments, attendance, and AI-powered player development for tennis academies.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 </head>
-<body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-container">
-            <div class="logo">
-                <div class="logo-circle">CP</div>
-                <span class="logo-text">CoachPro</span>
-            </div>
-            <nav class="nav">
-                <a href="#features" class="nav-link">Features</a>
-                <a href="#how-it-works" class="nav-link">How it Works</a>
-                <a href="#get-in-touch" class="nav-link">Get in Touch</a>
-            </nav>
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-                <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="5"/>
-                    <line x1="12" y1="1" x2="12" y2="3"/>
-                    <line x1="12" y1="21" x2="12" y2="23"/>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                    <line x1="1" y1="12" x2="3" y2="12"/>
-                    <line x1="21" y1="12" x2="23" y2="12"/>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                </svg>
-            </button>
+<body class="loading">
+
+  <!-- Page load overlay -->
+  <div class="page-loader" id="pageLoader"></div>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Custom cursor -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="nav-bar" id="navBar">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">COACHPRO</a>
+      <div class="nav-links">
+        <a href="product.html" class="nav-link">PRODUCT</a>
+        <a href="https://admin.mfta.coachpro.store" class="nav-btn-secondary" target="_blank" rel="noopener">SIGN IN</a>
+        <a href="contact.html" class="nav-cta">[ GET IN TOUCH ]</a>
+      </div>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="product.html" class="nav-link">PRODUCT</a>
+    <a href="https://admin.mfta.coachpro.store" class="nav-link" target="_blank" rel="noopener">SIGN IN</a>
+    <a href="contact.html" class="nav-cta">[ GET IN TOUCH ]</a>
+  </div>
+
+  <!-- ============================================================
+       HERO — Single stage with two crossfading layers
+       ============================================================ -->
+  <section class="hero-stage" id="heroStage">
+    <!-- Layer 1: Video 1 + headline (on top initially) -->
+    <div class="hero-layer hero-layer--active" id="heroLayer1">
+      <img src="assets/hero-fallback.png" alt="" class="hero-fallback-img" id="heroFallback1" aria-hidden="true" style="opacity:0;">
+      <video id="heroVideo1" muted playsinline preload="auto">
+        <source src="assets/hero-video-1.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay hero-overlay--split" id="heroOverlay1">
+        <div class="hero-col-left">
+          <span class="hero-version-badge">V 1.0 Now Available</span>
+          <h1 class="hero-headline" id="heroHeadline"></h1>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-badge">Launching January 2026</div>
-            <h1 class="hero-title">Elevate Your Coaching with<br><span class="hero-title-brand">CoachPro</span></h1>
-            <p class="hero-subtitle">The all-in-one management system built for tennis coaches. Simplify payments, scheduling, and attendance while boosting player performance with innovative, powerful tools.</p>
-            <a href="#get-in-touch" class="cta-button">
-                Get in Touch
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-            </a>
-            <div class="hero-features">
-                <div class="hero-feature">
-                    <div class="check-icon">✓</div>
-                    <span>Payments</span>
-                </div>
-                <div class="hero-feature">
-                    <div class="check-icon">✓</div>
-                    <span>Scheduling</span>
-                </div>
-                <div class="hero-feature">
-                    <div class="check-icon">✓</div>
-                    <span>Attendance</span>
-                </div>
-            </div>
+        <div class="hero-col-right">
+          <p class="hero-subtitle-text" id="heroSubtitle">Elevate your game. Schedule sessions, track player progress, and manage coaches in one seamless platform.</p>
         </div>
-    </section>
+      </div>
+    </div>
 
-    <!-- Admin Dashboard Preview Section -->
-    <section class="admin-preview">
-        <div class="container">
-            <div class="dashboard-image-container">
-                <img src="admin-dashboard.png" alt="CoachPro Admin Dashboard" class="dashboard-image">
-            </div>
+    <!-- Layer 2: Video 2 + dashboard + CTA (hidden, behind layer 1) -->
+    <div class="hero-layer" id="heroLayer2">
+      <img src="assets/final-frame.png" alt="" class="hero-fallback-img" id="heroFallback2" aria-hidden="true" style="opacity:0;">
+      <video id="heroVideo2" muted playsinline preload="auto">
+        <source src="assets/hero-video-2.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay hero-overlay--split" id="heroOverlay2">
+        <div class="hero-col-left">
+          <h2 class="hero-midtext" id="heroMidtext"></h2>
         </div>
-    </section>
+        <div class="hero-col-right"></div>
+      </div>
 
-    <!-- Features Section -->
-    <section id="features" class="features">
-        <div class="container">
-            <div class="section-badge">Features</div>
-            <h2 class="section-title">More time on court, Less time on Tracking.</h2>
-            <p class="section-subtitle">Our comprehensive platform provides all the tools you need to streamline your admin work, boost productivity, and enhance player success.</p>
-            
-            <div class="features-grid">
-                <!-- Feature Card 1 -->
-                <div class="feature-card">
-                    <h3 class="feature-title">
-                        <div class="feature-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                            </svg>
-                        </div>
-                        <span>Smart Scheduling and Automated Calendar</span>
-                    </h3>
-                    <p class="feature-description">Coaches and players manage practices, clinics, and private lessons with real-time updates and automated reminders.</p>
-                </div>
+      <!-- CTA buttons -->
+      <div class="hero-cta-group" id="heroCTAGroup">
+        <a href="contact.html" class="btn btn-white">Start Free Trial</a>
+        <a href="product.html" class="btn btn-ghost">See the Product</a>
+      </div>
+    </div>
 
-                <!-- Feature Card 2 -->
-                <div class="feature-card">
-                    <h3 class="feature-title">
-                        <div class="feature-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                            </svg>
-                        </div>
-                        <span>Integrated Payments & Billing</span>
-                    </h3>
-                    <p class="feature-description">Automatic invoicing, recurring payments, and late-payment reminders—no more chasing down Venmo or Zelle.</p>
-                </div>
+    <!-- Scroll indicator (shared, belongs to stage) -->
+    <div class="scroll-indicator" id="scrollIndicator">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
 
-                <!-- Feature Card 3 -->
-                <div class="feature-card">
-                    <h3 class="feature-title">
-                        <div class="feature-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                                <circle cx="9" cy="7" r="4"/>
-                                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
-                            </svg>
-                        </div>
-                        <span>Attendance Tracking & Player Check-In</span>
-                    </h3>
-                    <p class="feature-description">Digital check-ins, attendance logs, and instant tracking for cancellations and session credits.</p>
-                </div>
+  <!-- ============================================================
+       FEATURES SECTION
+       ============================================================ -->
+  <section class="section-light section-padding" id="features">
+    <div class="dot-grid"></div>
+    <div class="dot-glow" id="featuresDotGlow"></div>
+    <div class="container">
+      <div class="text-center">
+        <h2 class="section-headline" id="featuresHeadline" style="color: var(--text-dark);">Everything your academy needs</h2>
+        <p class="section-subheadline light mx-auto">Powerful tools that work together seamlessly, so you can focus on what matters: your players.</p>
+      </div>
 
-                <!-- Feature Card 4 -->
-                <div class="feature-card">
-                    <h3 class="feature-title">
-                        <div class="feature-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                            </svg>
-                        </div>
-                        <span>Coach-Player-Parent Communication Hub</span>
-                    </h3>
-                    <p class="feature-description">Messaging, announcements, and automated notifications—all organized in one place.</p>
-                </div>
-
-                <!-- Feature Card 5 -->
-                <div class="feature-card">
-                    <h3 class="feature-title">
-                        <div class="feature-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                            </svg>
-                        </div>
-                        <span>Player Progress Tools</span>
-                    </h3>
-                    <p class="feature-description">Journal Entries, session summaries, and development tracking to help coaches tailor training.</p>
-                </div>
-
-                <!-- Feature Card 6 -->
-                <div class="feature-card">
-                    <h3 class="feature-title">
-                        <div class="feature-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="18" y1="20" x2="18" y2="10"/>
-                                <line x1="12" y1="20" x2="12" y2="4"/>
-                                <line x1="6" y1="20" x2="6" y2="14"/>
-                            </svg>
-                        </div>
-                        <span>Academy Dashboard & Analytics</span>
-                    </h3>
-                    <p class="feature-description">Custom dashboards showing player activity, revenue tracking, coach scheduling, and program insights to help academies run more efficiently.</p>
-                </div>
-            </div>
+      <div class="features-grid" id="featuresGrid">
+        <!-- Card 1: Smart Scheduling -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>Smart Scheduling</h3>
+          <p>Multi-court calendars, recurring sessions, coach assignments, and automatic conflict detection. Camps, clinics, and drop-ins all in one view.</p>
         </div>
-    </section>
 
-    <!-- How It Works Section -->
-    <section id="how-it-works" class="how-it-works">
-        <div class="container">
-            <div class="section-badge">How It Works</div>
-            <h2 class="section-title">Simple Process, Powerful Results</h2>
-            <p class="section-subtitle">Get started in minutes and see the difference our platform can make for your academy.</p>
-            
-            <div class="steps-container">
-                <div class="step">
-                    <div class="step-number">01</div>
-                    <h3 class="step-title">Create Account</h3>
-                    <p class="step-description">Sign up in seconds with just your email. Set up your academy through our app and configure to your liking.</p>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">02</div>
-                    <h3 class="step-title">Invite Families</h3>
-                    <p class="step-description">Players and parents join the academy, complete enrollment, and connect their accounts.</p>
-                </div>
-
-                <div class="step">
-                    <div class="step-number">03</div>
-                    <h3 class="step-title">Start Training</h3>
-                    <p class="step-description">Families purchase packages, view personalized calendars, track attendance, and receive updates instantly.</p>
-                </div>
-            </div>
+        <!-- Card 2: Integrated Payments -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h3>Integrated Payments</h3>
+          <p>Stripe-powered billing with flexible packages, automatic invoicing, and real-time revenue tracking. No more chasing Venmo.</p>
         </div>
-    </section>
 
-    <!-- Get in Touch Section -->
-    <section id="get-in-touch" class="get-in-touch">
-        <div class="container">
-            <h2 class="contact-title">Let's connect!</h2>
-            <p class="contact-subtitle">Share your coaching experience with a few quick questions and we'll reach out to learn more about your program and explore a demo together.</p>
-            
-            <form class="contact-form" id="contactForm">
-                <div class="form-group">
-                    <label class="form-label">
-                        1. How many players do you currently coach? <span class="required">*</span>
-                    </label>
-                    <div class="radio-group">
-                        <label class="radio-label">
-                            <input type="radio" name="players" value="1-20" required>
-                            <span>1-20</span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="players" value="20-50" required>
-                            <span>20-50</span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="players" value="50-100" required>
-                            <span>50-100</span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="players" value="100+" required>
-                            <span>100+</span>
-                        </label>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">
-                        2. How much time per week do you spend on admin tasks? <span class="required">*</span>
-                    </label>
-                    <div class="radio-group">
-                        <label class="radio-label">
-                            <input type="radio" name="admin-time" value="0-5" required>
-                            <span>0-5 hrs</span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="admin-time" value="6-10" required>
-                            <span>6-10 hrs</span>
-                        </label>
-                        <label class="radio-label">
-                            <input type="radio" name="admin-time" value="10+" required>
-                            <span>10+ hrs</span>
-                        </label>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">
-                        3. Do you track attendance? If so, how? <span class="required">*</span>
-                    </label>
-                    <textarea 
-                        name="attendance" 
-                        class="form-textarea" 
-                        placeholder="Share your current attendance tracking method..."
-                        required
-                    ></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">
-                        4. Please enter your email and we will get back to you! <span class="required">*</span>
-                    </label>
-                    <input 
-                        type="email" 
-                        name="email" 
-                        class="form-input" 
-                        placeholder="your.email@example.com"
-                        required
-                    >
-                </div>
-
-                <button type="submit" class="submit-button">Submit</button>
-            </form>
+        <!-- Card 3: Attendance Tracking -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Attendance Tracking</h3>
+          <p>Digital check-ins, session credits, no-show tracking, and instant logs. Know exactly who showed up and when.</p>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="logo">
-                    <div class="logo-circle">CP</div>
-                    <span class="logo-text">CoachPro</span>
-                </div>
-                <p class="footer-text">&copy; 2025 CoachPro. All rights reserved.</p>
-            </div>
+        <!-- Card 4: Parent Communication -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Parent Communication</h3>
+          <p>Notifications, schedule updates, and progress reports delivered directly to parents. Everyone stays in the loop automatically.</p>
         </div>
-    </footer>
 
-    <script src="script.js"></script>
+        <!-- Card 5: Player Development -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h3>Player Development</h3>
+          <p>Session journals, skill progression tracking, and season-over-season comparisons. Build a development story for every player.</p>
+        </div>
+
+        <!-- Card 6: AI-Powered Insights -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>AI-Powered Insights</h3>
+          <p>Natural language commands, voice note transcription, and auto-generated player reports. Your academy, understood by AI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STATS SECTION
+       ============================================================ -->
+  <section class="section-light section-padding" id="stats">
+    <div class="container">
+      <hr style="border: none; border-top: 1px solid rgba(0,0,0,0.08); margin-bottom: 2rem;">
+      <div class="stats-row" id="statsRow">
+        <div class="stat-item">
+          <span class="stat-number" data-target="500" data-suffix="+">0</span>
+          <span class="stat-label">Academies</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="50000" data-suffix="+">0</span>
+          <span class="stat-label">Players Managed</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="2" data-suffix="M+">0</span>
+          <span class="stat-label">Sessions Tracked</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-target="98" data-suffix="%">0</span>
+          <span class="stat-label">Satisfaction Rate</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIAL SECTION
+       ============================================================ -->
+  <section class="section-light section-padding" id="testimonial">
+    <div class="dot-grid"></div>
+    <div class="dot-glow" id="testimonialDotGlow"></div>
+    <div class="container">
+      <div class="testimonial-card" id="testimonialCard">
+        <p class="testimonial-quote">"CoachPro transformed how we run our academy. What used to take hours of admin work now happens automatically. I can focus on coaching instead of spreadsheets."</p>
+        <p class="testimonial-author">Mitchell Frank</p>
+        <p class="testimonial-role">Head Coach, Mitchell Frank Tennis Academy</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CTA SECTION
+       ============================================================ -->
+  <section class="cta-section" id="ctaSection">
+    <div class="container">
+      <h2 class="cta-headline">Ready to transform your academy?</h2>
+      <p class="cta-subtext">Join 500+ academies already using CoachPro</p>
+      <div class="cta-buttons">
+        <a href="contact.html" class="btn btn-white">Start Free Trial</a>
+        <a href="product.html" class="btn btn-ghost">See the Product</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="nav-logo">COACHPRO</a>
+          <p>The all-in-one management platform built for tennis academies. From scheduling to AI insights.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="product.html">Features</a>
+          <a href="product.html#scheduling">Scheduling</a>
+          <a href="product.html#payments">Payments</a>
+          <a href="product.html#ai-tools">AI Tools</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="sms-terms.html">SMS Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CoachPro. All rights reserved.</span>
+        <span>Operated by KAPIL LLC</span>
+        <a href="mailto:kapil@coachpro.store">kapil@coachpro.store</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       COOKIE BANNER
+       ============================================================ -->
+  <div class="cookie-banner hidden" id="cookieBanner">
+    <p>We use cookies to improve your experience. <a href="privacy.html">Learn More</a></p>
+    <button class="cookie-accept" id="cookieAccept">Accept</button>
+  </div>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
-

@@ -1,0 +1,7 @@
+# CoachPro - Tennis Academy Management Platform
+# https://coachpro.store
+
+User-agent: *
+Allow: /
+
+Sitemap: https://coachpro.store/sitemap.xml

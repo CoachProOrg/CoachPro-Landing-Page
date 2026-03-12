@@ -1,0 +1,143 @@
+# CoachPro Marketing Site - Netlify Configuration
+# Static site, no build step required
+
+[build]
+  publish = "."
+  command = "echo 'Static site — no build needed'"
+
+# ──────────────────────────────────────────────
+# Headers
+# ──────────────────────────────────────────────
+
+# Security headers applied to all pages
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(self)"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://plausible.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://plausible.io https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+# Cache HTML pages for 1 hour
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# Cache images for 1 year (immutable assets)
+[[headers]]
+  for = "/assets/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*.jpeg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache videos for 1 year
+[[headers]]
+  for = "/assets/*.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*.webm"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache root-level images (admin-dashboard.png etc.)
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache CSS and JS for 1 year
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# ──────────────────────────────────────────────
+# Redirects — Clean URLs
+# ──────────────────────────────────────────────
+
+# Pretty URLs: /product → /product.html (200 rewrite, keeps clean URL in browser)
+[[redirects]]
+  from = "/product"
+  to = "/product.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/sms-terms"
+  to = "/sms-terms.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200
+
+# Force HTTPS (Netlify does this by default, but explicit is better)
+[[redirects]]
+  from = "http://coachpro.store/*"
+  to = "https://coachpro.store/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.coachpro.store/*"
+  to = "https://coachpro.store/:splat"
+  status = 301
+  force = true
+
+# Redirect www to apex domain
+[[redirects]]
+  from = "https://www.coachpro.store/*"
+  to = "https://coachpro.store/:splat"
+  status = 301
+  force = true
+
+# Custom 404 — fallback to index for any unmatched route
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 404

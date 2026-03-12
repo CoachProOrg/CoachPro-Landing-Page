@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CoachPro Terms of Service — the agreement governing use of the CoachPro tennis academy management platform, operated by KAPIL LLC.">
+    <title>Terms of Service - CoachPro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #FAFAFA;
+            color: #6B7280;
+            font-size: 1rem;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ── Header ── */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,10,10,0.95);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #F5F3F8;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            color: #9CA3AF;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: color 0.2s ease, background 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #F5F3F8;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-cta {
+            color: #F5F3F8 !important;
+            background: #5B9A9A;
+            font-weight: 600;
+        }
+
+        .nav-cta:hover {
+            background: #4A8585 !important;
+        }
+
+        /* ── Page Hero ── */
+        .legal-hero {
+            background: #0A0A0A;
+            padding: 120px 24px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legal-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(91,154,154,0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .legal-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #F5F3F8;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .legal-hero .subtitle {
+            font-size: 1.125rem;
+            color: #A099B0;
+            max-width: 520px;
+            margin: 0 auto 24px;
+            line-height: 1.6;
+        }
+
+        .effective-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(91,154,154,0.15);
+            color: #8FBFBF;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 100px;
+            border: 1px solid rgba(91,154,154,0.25);
+            letter-spacing: 0.02em;
+        }
+
+        .effective-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #5B9A9A;
+        }
+
+        /* ── Main Content ── */
+        .legal-main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 80px 24px 100px;
+        }
+
+        .legal-intro {
+            font-size: 1.0625rem;
+            line-height: 1.85;
+            color: #4B5563;
+            margin-bottom: 56px;
+            padding-bottom: 56px;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .legal-section {
+            margin-bottom: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .legal-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .legal-section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #1A1A1A;
+            margin-bottom: 20px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .legal-section h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 2px;
+            bottom: 2px;
+            width: 3px;
+            border-radius: 3px;
+            background: linear-gradient(180deg, #5B9A9A, #5B9A9A);
+        }
+
+        .section-number {
+            color: #5B9A9A;
+            font-weight: 800;
+        }
+
+        .legal-section h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1A1A1A;
+            margin-top: 28px;
+            margin-bottom: 12px;
+        }
+
+        .legal-section p {
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        .legal-section ul, .legal-section ol {
+            margin: 12px 0 20px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .legal-section ul li, .legal-section ol li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .legal-section ul li::before, .legal-section ol li::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 11px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(91,154,154,0.35);
+        }
+
+        .legal-section ul li strong, .legal-section ol li strong {
+            color: #1A1A1A;
+            font-weight: 600;
+        }
+
+        .legal-section a {
+            color: #5B9A9A;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(91,154,154,0.3);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .legal-section a:hover {
+            color: #4A8585;
+            border-color: #4A8585;
+        }
+
+        .contact-card {
+            background: #0A0A0A;
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 8px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .contact-card p {
+            color: #9CA3AF;
+            margin-bottom: 8px;
+        }
+
+        .contact-card strong {
+            color: #F5F3F8;
+        }
+
+        .contact-card a {
+            color: #8FBFBF;
+            border-bottom-color: rgba(91,154,154,0.3);
+        }
+
+        .contact-card a:hover {
+            color: #F5F3F8;
+            border-bottom-color: #F5F3F8;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            background: #0A0A0A;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 48px 24px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .footer-logo {
+            font-size: 1.125rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #F5F3F8;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .footer-links a {
+            color: #9CA3AF;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: #F5F3F8;
+        }
+
+        .footer-meta {
+            text-align: center;
+            font-size: 0.8125rem;
+            color: #6B7280;
+            line-height: 1.8;
+        }
+
+        .footer-meta a {
+            color: #9CA3AF;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .footer-meta a:hover {
+            color: #F5F3F8;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 16px;
+            }
+
+            .nav {
+                gap: 4px;
+            }
+
+            .nav-link {
+                font-size: 0.8125rem;
+                padding: 6px 10px;
+            }
+
+            .legal-hero {
+                padding: 100px 20px 48px;
+            }
+
+            .legal-hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .legal-main {
+                padding: 48px 20px 72px;
+            }
+
+            .legal-section h2 {
+                font-size: 1.25rem;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .legal-hero h1 {
+                font-size: 1.875rem;
+            }
+
+            .nav-link.nav-hide-mobile {
+                display: none;
+            }
+
+            .contact-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">CoachPro</span>
+            </a>
+            <nav class="nav">
+                <a href="product.html" class="nav-link nav-hide-mobile">Product</a>
+                <a href="https://admin.mfta.coachpro.store" class="nav-link nav-hide-mobile">Sign In</a>
+                <a href="contact.html" class="nav-link nav-cta">Get in Touch</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="legal-hero">
+        <h1>Terms of Service</h1>
+        <p class="subtitle">The agreement governing your use of the CoachPro platform.</p>
+        <span class="effective-badge">Effective March 11, 2026</span>
+    </section>
+
+    <!-- Main Content -->
+    <main class="legal-main">
+        <p class="legal-intro">These Terms of Service ("Terms") govern your access to and use of the CoachPro platform, including our website, web applications, mobile applications, APIs, and related services (collectively, the "Service"). CoachPro is operated by KAPIL LLC ("we," "us," or "our"). By creating an account, accessing, or using the Service, you agree to be bound by these Terms. If you do not agree, do not use the Service.</p>
+
+        <article>
+
+            <!-- 1. Service Description -->
+            <section class="legal-section">
+                <h2><span class="section-number">1.</span> Service Description</h2>
+                <p>CoachPro is a software-as-a-service (SaaS) platform for tennis academy management. The Service provides tools for:</p>
+                <ul>
+                    <li>Package creation, variant configuration, and enrollment management</li>
+                    <li>Scheduling and calendar management for lessons, clinics, drop-in sessions, and camps</li>
+                    <li>Attendance tracking, player check-in, and session management</li>
+                    <li>Payment processing for academy programs via integrated billing</li>
+                    <li>Communication between academy staff, parents, and players</li>
+                    <li>AI-powered operational insights and administrative tools</li>
+                    <li>Multi-role access for academy administrators, coaches, parents, and players</li>
+                </ul>
+                <p>The Service is provided on a subscription basis to tennis academies ("Subscribing Academies"). Individual coaches, parents, and players access the Service through their academy's subscription.</p>
+            </section>
+
+            <!-- 2. Account Registration -->
+            <section class="legal-section">
+                <h2><span class="section-number">2.</span> Account Registration</h2>
+                <p>To use the Service, you must create an account by providing your name, phone number, and other required information. You agree to:</p>
+                <ul>
+                    <li>Provide accurate, current, and complete registration information</li>
+                    <li>Keep your account credentials secure and confidential</li>
+                    <li>Notify us immediately of any unauthorized access to your account</li>
+                    <li>Accept responsibility for all activity that occurs under your account</li>
+                </ul>
+                <p>Players under 18 years of age must have a parent or legal guardian create and manage their account. The parent or guardian is responsible for all activity on the minor's account and must consent to these Terms on the minor's behalf.</p>
+                <p>Academy administrator accounts have elevated privileges. The individual who creates an academy account represents that they have the authority to bind the academy to these Terms.</p>
+            </section>
+
+            <!-- 3. Subscription and Billing -->
+            <section class="legal-section">
+                <h2><span class="section-number">3.</span> Subscription and Billing</h2>
+
+                <h3>Academy Subscriptions</h3>
+                <p>Access to the CoachPro platform for academy management is provided on a subscription basis. Subscription plans, pricing, and billing cycles are presented at the time of purchase and may vary by plan tier.</p>
+
+                <h3>Program Payments</h3>
+                <p>Payments for academy packages, programs, and subscriptions are processed securely through <strong>Stripe</strong>. By making a purchase, you agree to:</p>
+                <ul>
+                    <li>Provide valid payment information</li>
+                    <li>Authorize recurring charges for subscription-based packages as described at the time of purchase</li>
+                    <li>Review the specific pricing, billing cycle, and cancellation terms for each package before completing your purchase</li>
+                </ul>
+
+                <h3>Refunds</h3>
+                <p>Refund policies for academy programs are determined by each Subscribing Academy. Contact your academy directly for refund requests related to program enrollment. For platform subscription refunds, contact us at <a href="mailto:kapil@coachpro.store">kapil@coachpro.store</a>.</p>
+
+                <h3>Price Changes</h3>
+                <p>We reserve the right to change platform subscription pricing with 30 days advance notice. Active subscription terms will be honored for the remainder of the current billing period. Academy program pricing is controlled by the Subscribing Academy.</p>
+
+                <h3>Service Availability</h3>
+                <p>We strive to maintain high availability of the Service but do not guarantee uninterrupted access. We provide the Service on a commercially reasonable, best-effort basis. Scheduled maintenance windows will be communicated in advance when practicable. We are not liable for downtime caused by factors beyond our reasonable control.</p>
+            </section>
+
+            <!-- 4. SMS and Messaging Consent -->
+            <section class="legal-section">
+                <h2><span class="section-number">4.</span> SMS and Messaging Consent</h2>
+                <p>By registering for CoachPro, you consent to receive SMS messages at the phone number you provide. These messages include:</p>
+                <ul>
+                    <li>One-time passcode (OTP) verification codes for login</li>
+                    <li>Booking confirmations and schedule reminders</li>
+                    <li>Cancellation and schedule change notifications</li>
+                    <li>Payment confirmations and billing alerts</li>
+                </ul>
+                <p>Message and data rates may apply. You may opt out of non-essential notifications at any time by replying <strong>STOP</strong> to any message. Note that opting out of OTP messages will prevent you from logging in, as phone-based authentication is the primary login method. For full details, see our <a href="sms-terms.html">SMS Terms &amp; Conditions</a>.</p>
+            </section>
+
+            <!-- 5. AI Features and Data -->
+            <section class="legal-section">
+                <h2><span class="section-number">5.</span> AI Features and Data</h2>
+                <p>The Service includes AI-powered features to assist academy administrators and coaches. By using these features, you acknowledge and agree that:</p>
+                <ul>
+                    <li><strong>Data Processing:</strong> AI features analyze academy operational data (attendance patterns, enrollment records, scheduling data) to generate insights and recommendations.</li>
+                    <li><strong>Voice Notes:</strong> Coach-recorded voice observations may be transcribed and processed to generate structured player development notes. Voice content is accessible only to authorized personnel within the originating academy.</li>
+                    <li><strong>Conversational Administration:</strong> AI-assisted tools may be used for package creation, enrollment management, and other administrative tasks. All actions are logged and auditable.</li>
+                    <li><strong>No Autonomous Decisions:</strong> AI features provide recommendations and assistance only. All final decisions regarding players, scheduling, enrollment, and academy operations remain with human administrators and coaches.</li>
+                    <li><strong>Accuracy:</strong> AI-generated content may contain errors. Academy administrators and coaches are responsible for reviewing and validating AI outputs before acting on them.</li>
+                </ul>
+            </section>
+
+            <!-- 6. Data Ownership -->
+            <section class="legal-section">
+                <h2><span class="section-number">6.</span> Data Ownership</h2>
+                <p>Your data remains yours. Specifically:</p>
+                <ul>
+                    <li><strong>Academy Data:</strong> All data entered into the Service by or on behalf of a Subscribing Academy (player rosters, attendance records, program configurations, financial records) remains the property of that academy.</li>
+                    <li><strong>Data Export:</strong> Subscribing Academies may request a full export of their data in a standard machine-readable format at any time by contacting us.</li>
+                    <li><strong>Data Portability:</strong> Upon termination of a subscription, we will make academy data available for export for 90 days following the termination date.</li>
+                    <li><strong>Limited License:</strong> You grant us a limited, non-exclusive license to use your data solely as necessary to provide, maintain, and improve the Service. We will not use your data for any purpose unrelated to the Service without your explicit consent.</li>
+                    <li><strong>Aggregated Data:</strong> We may use anonymized, aggregated data (from which no individual or academy can be identified) to improve the Service and develop new features.</li>
+                </ul>
+            </section>
+
+            <!-- 7. Acceptable Use -->
+            <section class="legal-section">
+                <h2><span class="section-number">7.</span> Acceptable Use</h2>
+                <p>You agree not to:</p>
+                <ul>
+                    <li>Use the Service for any unlawful purpose or in violation of any applicable law or regulation</li>
+                    <li>Attempt to gain unauthorized access to the Service, other accounts, or our systems and infrastructure</li>
+                    <li>Interfere with or disrupt the Service, servers, or networks connected to the Service</li>
+                    <li>Impersonate another person, entity, or user role within the platform</li>
+                    <li>Use the Service to send unsolicited communications, spam, or promotional messages</li>
+                    <li>Reverse-engineer, decompile, disassemble, or attempt to extract the source code of the Service</li>
+                    <li>Use automated scripts, bots, or scrapers to access or extract data from the Service except through authorized APIs</li>
+                    <li>Attempt to circumvent usage limits, access controls, or security measures</li>
+                    <li>Use AI features to generate content that is discriminatory, harassing, or harmful to any individual</li>
+                    <li>Input false or misleading data into AI features with the intent to manipulate outputs</li>
+                    <li>Share or redistribute AI-generated insights outside of authorized academy personnel without appropriate context</li>
+                </ul>
+                <p>We reserve the right to suspend or terminate accounts that violate this acceptable use policy, with or without notice depending on the severity of the violation.</p>
+            </section>
+
+            <!-- 8. API and Integration Usage -->
+            <section class="legal-section">
+                <h2><span class="section-number">8.</span> API and Integration Usage</h2>
+                <p>For Subscribing Academies that access the Service via APIs or integration tools (including MCP-based administrative interfaces):</p>
+                <ul>
+                    <li>API access is provided under the same terms as the primary Service</li>
+                    <li>API credentials (tokens, keys) must be kept confidential and not shared with unauthorized parties</li>
+                    <li>You agree not to exceed reasonable rate limits or use the API in a manner that degrades the Service for other users</li>
+                    <li>We reserve the right to modify API endpoints with reasonable notice, maintaining backward compatibility where practicable</li>
+                    <li>Automated API usage must comply with the same acceptable use policies as manual usage</li>
+                </ul>
+            </section>
+
+            <!-- 9. Intellectual Property -->
+            <section class="legal-section">
+                <h2><span class="section-number">9.</span> Intellectual Property</h2>
+                <p>The Service, including its design, user interface, features, content, documentation, branding, and underlying technology, is owned by KAPIL LLC and protected by United States and international intellectual property laws, including copyright, trademark, and trade secret protections.</p>
+                <p>You may not copy, modify, distribute, sell, lease, or create derivative works based on the Service or any part of it without our express written permission. The "CoachPro" name, logo, and associated branding are trademarks of KAPIL LLC.</p>
+                <p>Nothing in these Terms transfers any intellectual property rights to you, except the limited right to access and use the Service in accordance with these Terms for the duration of your subscription.</p>
+            </section>
+
+            <!-- 10. Limitation of Liability -->
+            <section class="legal-section">
+                <h2><span class="section-number">10.</span> Limitation of Liability</h2>
+                <p>To the maximum extent permitted by applicable law:</p>
+                <ul>
+                    <li>The Service is provided "as is" and "as available" without warranties of any kind, whether express, implied, statutory, or otherwise, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement.</li>
+                    <li>We do not warrant that the Service will be uninterrupted, error-free, secure, or free of viruses or other harmful components.</li>
+                    <li>We do not warrant the accuracy, completeness, or reliability of any AI-generated content, insights, or recommendations.</li>
+                    <li>KAPIL LLC shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the Service, including but not limited to loss of revenue, data, business opportunities, or goodwill.</li>
+                    <li>Our total aggregate liability for any and all claims arising from or related to the Service shall not exceed the total amount you have paid to us in the twelve (12) months immediately preceding the event giving rise to the claim.</li>
+                </ul>
+                <p>Some jurisdictions do not allow the exclusion or limitation of certain warranties or liabilities. In such jurisdictions, our liability shall be limited to the greatest extent permitted by law.</p>
+            </section>
+
+            <!-- 11. Indemnification -->
+            <section class="legal-section">
+                <h2><span class="section-number">11.</span> Indemnification</h2>
+                <p>You agree to indemnify, defend, and hold harmless KAPIL LLC, its officers, directors, employees, agents, and affiliates from and against any and all claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys' fees) arising from or relating to:</p>
+                <ul>
+                    <li>Your use of the Service or any activity under your account</li>
+                    <li>Your violation of these Terms or any applicable law</li>
+                    <li>Your violation of the rights of any third party</li>
+                    <li>Any content or data you submit to or through the Service</li>
+                    <li>Your academy's refund, enrollment, or operational policies communicated through the Service</li>
+                </ul>
+            </section>
+
+            <!-- 12. Dispute Resolution -->
+            <section class="legal-section">
+                <h2><span class="section-number">12.</span> Dispute Resolution</h2>
+
+                <h3>Informal Resolution</h3>
+                <p>Before initiating any formal dispute resolution proceeding, you agree to first contact us at <a href="mailto:kapil@coachpro.store">kapil@coachpro.store</a> and attempt to resolve the dispute informally for at least 30 days.</p>
+
+                <h3>Binding Arbitration</h3>
+                <p>If we cannot resolve a dispute informally, you and KAPIL LLC agree that any dispute, claim, or controversy arising out of or relating to these Terms or the Service shall be resolved by binding arbitration administered by the American Arbitration Association (AAA) under its Commercial Arbitration Rules, rather than in court. The arbitration shall be conducted by a single arbitrator in New York, New York, or remotely via videoconference at the arbitrator's discretion.</p>
+
+                <h3>Class Action Waiver</h3>
+                <p>You and KAPIL LLC agree that any arbitration or legal proceeding shall be conducted on an individual basis only, and not as a class, consolidated, or representative action. You waive any right to participate in a class action lawsuit or class-wide arbitration against KAPIL LLC.</p>
+
+                <h3>Exceptions</h3>
+                <p>Notwithstanding the above, either party may seek injunctive or equitable relief in any court of competent jurisdiction to prevent the actual or threatened infringement or misappropriation of intellectual property rights.</p>
+            </section>
+
+            <!-- 13. Termination -->
+            <section class="legal-section">
+                <h2><span class="section-number">13.</span> Termination</h2>
+
+                <h3>By You</h3>
+                <p>You may cancel your account at any time by contacting us at <a href="mailto:kapil@coachpro.store">kapil@coachpro.store</a>. For Subscribing Academies, cancellation takes effect at the end of the current billing period. Individual user accounts may be deactivated immediately upon request.</p>
+
+                <h3>By Us</h3>
+                <p>We may suspend or terminate your account at any time if:</p>
+                <ul>
+                    <li>You violate these Terms or our acceptable use policy</li>
+                    <li>You engage in conduct that we reasonably determine is harmful to the Service, other users, or our business</li>
+                    <li>Your subscription payments are past due for more than 15 days</li>
+                    <li>We are required to do so by law or legal process</li>
+                </ul>
+                <p>Where practicable, we will provide notice before termination and an opportunity to cure the violation.</p>
+
+                <h3>Effect of Termination</h3>
+                <p>Upon termination, your right to use the Service ceases immediately. For Subscribing Academies, we will make your data available for export for 90 days following termination, after which it may be permanently deleted. Provisions of these Terms that by their nature should survive termination (including limitation of liability, indemnification, dispute resolution, and intellectual property) will remain in effect.</p>
+            </section>
+
+            <!-- 14. Force Majeure -->
+            <section class="legal-section">
+                <h2><span class="section-number">14.</span> Force Majeure</h2>
+                <p>Neither party shall be liable for any failure or delay in performing its obligations under these Terms where such failure or delay results from circumstances beyond the party's reasonable control, including but not limited to: natural disasters, acts of God, epidemic or pandemic, war, terrorism, riots, embargoes, acts of civil or military authorities, fire, floods, power outages, internet or telecommunications failures, cyberattacks, or governmental actions.</p>
+                <p>The affected party shall provide prompt notice of the force majeure event and make reasonable efforts to mitigate its impact. If a force majeure event continues for more than 60 consecutive days, either party may terminate these Terms with written notice.</p>
+            </section>
+
+            <!-- 15. Governing Law -->
+            <section class="legal-section">
+                <h2><span class="section-number">15.</span> Governing Law</h2>
+                <p>These Terms are governed by and construed in accordance with the laws of the State of New York, United States, without regard to its conflict of law principles. Subject to the arbitration provisions in Section 12, any legal action or proceeding not subject to arbitration shall be brought exclusively in the state or federal courts located in New York County, New York, and you consent to the personal jurisdiction of such courts.</p>
+            </section>
+
+            <!-- 16. Changes to These Terms -->
+            <section class="legal-section">
+                <h2><span class="section-number">16.</span> Changes to These Terms</h2>
+                <p>We may update these Terms from time to time to reflect changes in our Service, business practices, legal requirements, or other factors. When we make changes:</p>
+                <ul>
+                    <li>We will post the updated Terms on this page with a revised effective date</li>
+                    <li>For material changes, we will notify Subscribing Academy administrators via email at least 30 days before the changes take effect</li>
+                    <li>Non-material changes (clarifications, formatting, typo corrections) may take effect immediately upon posting</li>
+                </ul>
+                <p>Your continued use of the Service after updated Terms take effect constitutes your acceptance of the revised Terms. If you do not agree with the revised Terms, you must stop using the Service and may cancel your account.</p>
+            </section>
+
+            <!-- 17. General Provisions -->
+            <section class="legal-section">
+                <h2><span class="section-number">17.</span> General Provisions</h2>
+                <ul>
+                    <li><strong>Entire Agreement:</strong> These Terms, together with our Privacy Policy and SMS Terms, constitute the entire agreement between you and KAPIL LLC regarding the Service.</li>
+                    <li><strong>Severability:</strong> If any provision of these Terms is found to be unenforceable, the remaining provisions will continue in full force and effect.</li>
+                    <li><strong>Waiver:</strong> Our failure to enforce any right or provision of these Terms shall not constitute a waiver of that right or provision.</li>
+                    <li><strong>Assignment:</strong> You may not assign your rights or obligations under these Terms without our prior written consent. We may assign our rights and obligations without restriction.</li>
+                    <li><strong>No Third-Party Beneficiaries:</strong> These Terms do not create any third-party beneficiary rights.</li>
+                </ul>
+            </section>
+
+            <!-- 18. Contact Us -->
+            <section class="legal-section">
+                <h2><span class="section-number">18.</span> Contact Us</h2>
+                <p>If you have questions about these Terms, need to report a violation, or wish to exercise any of your rights, contact us:</p>
+                <div class="contact-card">
+                    <p><strong>CoachPro</strong></p>
+                    <p>Operated by KAPIL LLC</p>
+                    <p>Email: <a href="mailto:kapil@coachpro.store">kapil@coachpro.store</a></p>
+                    <p>We aim to respond to all inquiries within 5 business days.</p>
+                </div>
+            </section>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="footer-logo">CoachPro</span>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="sms-terms.html">SMS Terms</a>
+            </div>
+            <div class="footer-meta">
+                <p>&copy; 2026 CoachPro. All rights reserved.</p>
+                <p>Operated by KAPIL LLC &middot; <a href="mailto:kapil@coachpro.store">kapil@coachpro.store</a></p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
